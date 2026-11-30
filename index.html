@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sriya &amp; Mukul · February 2027</title>
+<meta name="description" content="Sriya and Mukul are getting married. Kolkata, 11 February 2027 and Ahmedabad, 19 and 20 February 2027.">
+<meta property="og:title" content="Sriya &amp; Mukul are getting married">
+<meta property="og:description" content="Kolkata · 11 February 2027  |  Ahmedabad · 19 &amp; 20 February 2027">
+<meta property="og:image" content="assets/art/wedding.webp">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/art/logo.png">
+<link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body class="locked">
+
+<!-- Opening: tap the seal to begin -->
+<div id="cover">
+  <i class="half top"></i><i class="half bottom"></i>
+  <div class="cover-inner">
+    <p class="label">Sriya &amp; Mukul</p>
+    <button id="seal" class="seal" aria-label="Tap to begin"><img src="assets/art/logo.png" alt="S and M monogram"></button>
+    <p class="label tap">Tap to begin</p>
+  </div>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header id="nav">
+  <a href="#top" class="nav-mono" aria-label="Back to top"><img src="assets/art/logo.png" alt="S and M monogram"></a>
+  <nav aria-label="Sections">
+    <a href="#events">Events</a>
+    <a href="#venues">Venues</a>
+    <a href="#traditions">Traditions</a>
+    <a href="#explore">Explore</a>
+    <a href="#rsvp" class="nav-rsvp">RSVP</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="label rise">The wedding of</p>
+    <h1 class="names">
+      <span class="rise">Sriya</span>
+      <em class="rise">&amp;</em>
+      <span class="rise">Mukul</span>
+    </h1>
+    <a href="#rsvp" class="btn rise">RSVP</a>
+  </div>
+  <div class="hero-art rise">
+    <div class="art arch tilt" data-tilt="8" data-petals>
+      <div class="drift">
+        <img class="us" src="assets/art/us-3.webp" alt="Sriya and Mukul dressed up in maroon and gold at home">
+        <img class="us" src="assets/art/us-2.webp" alt="Sriya and Mukul at sunset under a wrought-iron gazebo by the water" style="object-position:70% 50%">
+        <img class="us" src="assets/art/us-4.webp" alt="Sriya and Mukul between carved stone pillars">
+        <img class="us" src="assets/art/us-5.webp" alt="Sriya and Mukul at a picnic table under autumn trees" style="object-position:50% 100%">
+        <img class="us" src="assets/art/us-6.webp" alt="Sriya and Mukul in front of a painting" style="object-position:50% 70%">
+        <img class="us" src="assets/art/us-7.webp" alt="Sriya and Mukul on graduation day under a tree" style="object-position:50% 30%">
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#surprise" aria-label="Scroll down"><span>Scroll down</span><i></i></a>
+</section>
+
+<!-- Intro -->
+<section class="sec intro">
+  <p class="lead reveal">
+    <strong>Sriya</strong>, daughter of Bijoya Mitra and Surit Mitra, and <strong>Mukul</strong>, son of Anju Khanna and Rajeev Khanna,
+    are getting married. First the Bengali way in Kolkata, then the Punjabi way in Ahmedabad.
+  </p>
+  <p class="reveal">Everything you need is here: when and where to be, what the rituals mean, and what to see and eat while you are in town.</p>
+</section>
+
+<!-- Scratch to reveal -->
+<section id="surprise" class="sec surprise">
+  <header class="sec-head reveal">
+    <p class="label">A little surprise</p>
+    <h2>Scratch the hearts to reveal our dates</h2>
+  </header>
+  <div class="hearts reveal">
+    <div class="scratch-wrap">
+      <div class="scratch" data-scratch>
+        <div class="under"><b>11</b><span>February</span><span>2027</span></div>
+        <canvas aria-label="Scratch to reveal the Kolkata wedding date"></canvas>
+      </div>
+      <p class="label">Kolkata</p>
+      <p class="kind">the Bengali wedding</p>
+    </div>
+    <div class="scratch-wrap">
+      <div class="scratch" data-scratch>
+        <div class="under"><b>19 &amp; 20</b><span>February</span><span>2027</span></div>
+        <canvas aria-label="Scratch to reveal the Ahmedabad wedding dates"></canvas>
+      </div>
+      <p class="label">Ahmedabad</p>
+      <p class="kind">the Punjabi wedding</p>
+    </div>
+  </div>
+  <p class="hint scratch-hint">Rub with your finger or mouse</p>
+  <div class="count-wrap reveal">
+    <p class="label">Counting down to 11 February</p>
+      <div class="countdown" id="countdown">
+      <div><b data-u="d">0</b><span>days</span></div>
+      <div><b data-u="h">00</b><span>hours</span></div>
+      <div><b data-u="m">00</b><span>minutes</span></div>
+      <div><b data-u="s">00</b><span>seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Events -->
+<section id="events" class="sec">
+  <header class="sec-head reveal">
+    <p class="label">Save the dates</p>
+    <h2>The Celebrations</h2>
+  </header>
+
+  <h3 class="chapter reveal"><span>01</span> Kolkata <em>the Bengali wedding</em></h3>
+  <div class="events" id="kolkataEvents">
+    <article class="event reveal" data-family>
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/aiburobhat.webp" alt="Illustration of a bride being fed by her family"></div></div>
+      <h4>Aiburobhat</h4>
+      <p class="when">Wednesday, 10 February 2027 · 6 pm onwards</p>
+      <p class="where">Avani Oxford Phase I, Laketown</p>
+      <div class="actions"><button class="link" data-ics="aiburobhat">Add to calendar</button><a class="link" href="#venue-avani">Venue</a></div>
+    </article>
+    <article class="event reveal" data-family>
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/haldi.webp" alt="Illustration of women applying turmeric to a bride"></div></div>
+      <h4>Haldi</h4>
+      <p class="when">Thursday, 11 February 2027 · 10 am onwards</p>
+      <p class="where">Avani Oxford Phase I, Laketown</p>
+      <div class="actions"><button class="link" data-ics="haldi">Add to calendar</button><a class="link" href="#venue-avani">Venue</a></div>
+    </article>
+    <article class="event reveal">
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/wedding.webp" alt="Illustration of a Bengali bride and groom"><i class="glow" style="left:47%;top:84%"></i></div></div>
+      <h4>Wedding</h4>
+      <p class="when">Thursday, 11 February 2027 · 6 pm onwards</p>
+      <p class="where">Hotel Hindustan International · Dinner 8 pm onwards</p>
+      <div class="actions"><button class="link" data-ics="wedding">Add to calendar</button><a class="link" href="#venue-hhi">Venue</a></div>
+    </article>
+  </div>
+
+  <!-- The journey between the two cities: the plane follows your scroll -->
+  <div class="journey" id="journey" aria-hidden="true">
+    <p class="label">Kolkata</p>
+    <div class="route"><i class="plane"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 23l-1.6-1.2V16L3 18.4v-2L10.4 11V4.6C10.4 3.2 11.1 1 12 1s1.600 2.200 1.600 3.600V11L21 16.400v2L13.600 16v5.800z" transform="rotate(180 12 12)"/></svg></i></div>
+    <p class="label">Ahmedabad</p>
+    <p class="journey-note">eight days later</p>
+  </div>
+
+  <h3 class="chapter reveal"><span>02</span> Ahmedabad <em>the Punjabi wedding</em></h3>
+  <div class="events">
+    <article class="event reveal">
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/sangeet.webp" alt="Illustration of guests dancing to a dhol at the sangeet"></div></div>
+      <h4>Sangeet &amp; Engagement</h4>
+      <p class="when">Friday, 19 February 2027</p>
+      <p class="where">Club Babylon, Ahmedabad</p>
+      <div class="actions"><button class="link" data-ics="sangeet">Add to calendar</button><a class="link" href="#venue-babylon">Venue</a></div>
+    </article>
+    <article class="event reveal">
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/punjabi-haldi.webp" alt="Illustration of family applying turmeric to the bride and groom"></div></div>
+      <h4>Haldi</h4>
+      <p class="when">Saturday, 20 February 2027</p>
+      <p class="where">Club Babylon, Ahmedabad</p>
+      <div class="actions"><button class="link" data-ics="haldi2">Add to calendar</button><a class="link" href="#venue-babylon">Venue</a></div>
+    </article>
+    <article class="event reveal">
+      <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/punjabi-wedding.webp" alt="Illustration of a Punjabi bride and groom by the sacred fire"><i class="glow" style="left:46%;top:88%"></i></div></div>
+      <h4>Wedding</h4>
+      <p class="when">Saturday, 20 February 2027</p>
+      <p class="where">Club Babylon, Ahmedabad</p>
+      <div class="actions"><button class="link" data-ics="wedding2">Add to calendar</button><a class="link" href="#venue-babylon">Venue</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- Venues -->
+<section id="venues" class="sec">
+  <header class="sec-head reveal">
+    <p class="label">Where to find us</p>
+    <h2>The Venues</h2>
+  </header>
+  <div class="venues">
+    <article class="venue reveal" id="venue-hhi">
+      <div class="map">
+        <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Hindustan+International+Kolkata">Open in Google Maps</a>
+        <iframe title="Map of Hotel Hindustan International, Kolkata" loading="lazy" data-src="https://www.google.com/maps?q=Hotel+Hindustan+International+Kolkata&output=embed"></iframe>
+      </div>
+      <p class="label">Wedding · 11 Feb · 6 pm</p>
+      <h3>Hotel Hindustan International</h3>
+      <address>235/1, A.J.C. Bose Road, Kolkata 700020</address>
+      <div class="actions">
+        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Hindustan+International+Kolkata">Get directions</a>
+        <button class="link" data-copy="Hotel Hindustan International, 235/1, A.J.C. Bose Road, Kolkata 700020">Copy address</button>
+      </div>
+    </article>
+    <article class="venue reveal" id="venue-avani" data-family>
+      <div class="map">
+        <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avani+Oxford+Phase+1+Lake+Town+Kolkata">Open in Google Maps</a>
+        <iframe title="Map of Avani Oxford Phase 1, Lake Town, Kolkata" loading="lazy" data-src="https://www.google.com/maps?q=Avani+Oxford+Phase+1+Lake+Town+Kolkata&output=embed"></iframe>
+      </div>
+      <p class="label">Aiburobhat · 10 Feb · 6 pm &nbsp;|&nbsp; Haldi · 11 Feb · 10 am</p>
+      <h3>Avani Oxford, Phase I</h3>
+      <address>136, Jessore Road, Lake Town, Kolkata 700055</address>
+      <div class="actions">
+        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Avani+Oxford+Phase+1+Lake+Town+Kolkata">Get directions</a>
+        <button class="link" data-copy="Avani Oxford Phase I, 136 Jessore Road, Lake Town, Kolkata 700055">Copy address</button>
+      </div>
+    </article>
+    <article class="venue reveal" id="venue-babylon">
+      <div class="map">
+        <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Club+Babylon+Ahmedabad">Open in Google Maps</a>
+        <iframe title="Map of Club Babylon, Ahmedabad" loading="lazy" data-src="https://www.google.com/maps?q=Club+Babylon+Ahmedabad&output=embed"></iframe>
+      </div>
+      <p class="label">Sangeet &amp; Engagement · 19 Feb &nbsp;|&nbsp; Haldi &amp; Wedding · 20 Feb</p>
+      <h3>Club Babylon</h3>
+      <address>S.P. Ring Road, near Science City, Ahmedabad 380060</address>
+      <div class="actions">
+        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Club+Babylon+Ahmedabad">Get directions</a>
+        <button class="link" data-copy="Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060">Copy address</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Traditions -->
+<section id="traditions" class="sec wide" data-side="bengali">
+  <header class="sec-head reveal">
+    <p class="label">A little guide to what you will see</p>
+    <h2>The Traditions</h2>
+    <div class="toggle" role="tablist" aria-label="Choose a tradition">
+      <button role="tab" aria-selected="true" data-side="bengali">Bengali</button>
+      <button role="tab" aria-selected="false" data-side="punjabi">Punjabi</button>
+      <i class="toggle-pill"></i>
+    </div>
+  </header>
+  <div class="brochure" id="brochure"></div>
+</section>
+
+<!-- Explore -->
+<section id="explore" class="sec" data-city="kolkata">
+  <header class="sec-head reveal">
+    <p class="label">While you are in town</p>
+    <h2>Things To Do</h2>
+    <div class="toggle" role="tablist" aria-label="Choose a city">
+      <button role="tab" aria-selected="true" data-city="kolkata">Kolkata</button>
+      <button role="tab" aria-selected="false" data-city="ahmedabad">Ahmedabad</button>
+      <i class="toggle-pill"></i>
+    </div>
+  </header>
+  <div class="places" id="places"></div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp" class="sec rsvp">
+  <header class="sec-head reveal">
+    <p class="label">Your presence will make our celebrations truly special</p>
+    <h2>RSVP</h2>
+  </header>
+
+  <form id="rsvpForm" class="reveal" novalidate>
+    <label class="field">
+      <span>Your name</span>
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label class="field">
+      <span>Phone <em>(optional)</em></span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel">
+    </label>
+
+    <fieldset class="field">
+      <legend>Which celebrations will you join?</legend>
+      <label class="pick">
+        <input type="checkbox" name="kolkata">
+        <span class="pick-face"><b>Kolkata</b><small>11 February · Bengali wedding</small></span>
+        <span class="stepper" data-for="kolkata">
+          <em>Guests</em>
+          <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+          <output>1</output>
+          <button type="button" data-step="1" aria-label="More guests">+</button>
+        </span>
+      </label>
+      <label class="pick">
+        <input type="checkbox" name="ahmedabad">
+        <span class="pick-face"><b>Ahmedabad</b><small>19 &amp; 20 February · Punjabi wedding</small></span>
+        <span class="stepper" data-for="ahmedabad">
+          <em>Guests</em>
+          <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+          <output>1</output>
+          <button type="button" data-step="1" aria-label="More guests">+</button>
+        </span>
+      </label>
+      <label class="pick">
+        <input type="checkbox" name="decline">
+        <span class="pick-face"><b>Sadly can't make it</b></span>
+      </label>
+      <p class="note">Guest count includes you.</p>
+    </fieldset>
+
+    <label class="field">
+      <span>Anything we should know? <em>(optional)</em></span>
+      <textarea name="note" rows="2"></textarea>
+    </label>
+
+    <p class="form-error" id="formError" role="alert"></p>
+    <button class="btn wide" type="submit">Send RSVP</button>
+    <p class="note center">Your reply opens in WhatsApp, ready to send to the family.<br>
+      Or call <a href="tel:+919824441469">98244 41469</a> · <a href="tel:+919265196069">92651 96069</a></p>
+  </form>
+
+  <div class="thanks" id="thanks" hidden>
+    <h3 id="thanksTitle">Thank you</h3>
+    <p id="thanksText"></p>
+    <a class="btn" id="waLink" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button class="link" id="editRsvp" type="button">Change my reply</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="foot-names">Sriya <em>&amp;</em> Mukul</p>
+  <p>Kolkata · 11 February 2027 &nbsp;•&nbsp; Ahmedabad · 19 &amp; 20 February 2027</p>
+  <details class="credits">
+    <summary>Photo credits</summary>
+    <ul id="creditList"></ul>
+  </details>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js?v=12"></script>
+<script src="script.js?v=12"></script>
+</body>
+</html>
