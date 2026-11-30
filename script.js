@@ -136,8 +136,8 @@
 
   /* calendar files */
   const EV = {
-    aiburobhat: ["Aiburobhat: Sriya & Mukul", "20270210T123000Z", "20270210T163000Z", "Avani Oxford Phase I, 136 Jessore Road, Lake Town, Kolkata 700055"],
-    haldi: ["Haldi: Sriya & Mukul", "20270211T043000Z", "20270211T073000Z", "Avani Oxford Phase I, 136 Jessore Road, Lake Town, Kolkata 700055"],
+    aiburobhat: ["Aiburobhat: Sriya & Mukul", "20270210T123000Z", "20270210T163000Z", "Avani Oxford Phase I, Jessore Road, Bangur Avenue, Lake Town, Kolkata 700055"],
+    haldi: ["Haldi: Sriya & Mukul", "20270211T043000Z", "20270211T073000Z", "Avani Oxford Phase I, Jessore Road, Bangur Avenue, Lake Town, Kolkata 700055"],
     wedding: ["Sriya & Mukul's Wedding", "20270211T123000Z", "20270211T183000Z", "Hotel Hindustan International, 235/1 A.J.C. Bose Road, Kolkata 700020"],
     sangeet: ["Sangeet & Engagement: Sriya & Mukul", "20270219", "20270220", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
     haldi2: ["Haldi: Sriya & Mukul", "20270220", "20270221", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
