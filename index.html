@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/art/logo.png">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body class="locked">
 
@@ -72,7 +72,7 @@
 <section class="sec intro">
   <p class="lead reveal">
     <strong>Sriya</strong>, daughter of Bijoya Mitra and Surit Mitra, and <strong>Mukul</strong>, son of Anju Khanna and Rajeev Khanna,
-    are getting married. First the Bengali way in Kolkata, then the Punjabi way in Ahmedabad.
+    <span data-ahd="are getting married in Ahmedabad, the Punjabi way.">are getting married. First the Bengali way in Kolkata, then the Punjabi way in Ahmedabad.</span>
   </p>
   <p class="reveal">Everything you need is here: when and where to be, what the rituals mean, and what to see and eat while you are in town.</p>
 </section>
@@ -81,10 +81,10 @@
 <section id="surprise" class="sec surprise">
   <header class="sec-head reveal">
     <p class="label">A little surprise</p>
-    <h2>Scratch the hearts to reveal our dates</h2>
+    <h2 data-ahd="Scratch the heart to reveal our dates">Scratch the hearts to reveal our dates</h2>
   </header>
   <div class="hearts reveal">
-    <div class="scratch-wrap">
+    <div class="scratch-wrap" data-kolkata>
       <div class="scratch" data-scratch>
         <div class="under"><b>11</b><span>February</span><span>2027</span></div>
         <canvas aria-label="Scratch to reveal the Kolkata wedding date"></canvas>
@@ -103,7 +103,7 @@
   </div>
   <p class="hint scratch-hint">Rub with your finger or mouse</p>
   <div class="count-wrap reveal">
-    <p class="label">Counting down to 11 February</p>
+    <p class="label" data-ahd="Counting down to 19 February">Counting down to 11 February</p>
       <div class="countdown" id="countdown">
       <div><b data-u="d">0</b><span>days</span></div>
       <div><b data-u="h">00</b><span>hours</span></div>
@@ -120,8 +120,8 @@
     <h2>The Celebrations</h2>
   </header>
 
-  <h3 class="chapter reveal"><span>01</span> Kolkata <em>the Bengali wedding</em></h3>
-  <div class="events" id="kolkataEvents">
+  <h3 class="chapter reveal" data-kolkata><span>01</span> Kolkata <em>the Bengali wedding</em></h3>
+  <div class="events" id="kolkataEvents" data-kolkata>
     <article class="event reveal" data-family>
       <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/aiburobhat.webp" alt="Illustration of a bride being fed by her family"></div></div>
       <h4>Aiburobhat</h4>
@@ -146,7 +146,7 @@
   </div>
 
   <!-- The journey between the two cities: the plane follows your scroll -->
-  <div class="journey" id="journey" aria-hidden="true">
+  <div class="journey" id="journey" aria-hidden="true" data-kolkata>
     <p class="label">Kolkata</p>
     <div class="route"><i class="plane"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 23l-1.6-1.2V16L3 18.4v-2L10.4 11V4.6C10.4 3.2 11.1 1 12 1s1.600 2.200 1.600 3.600V11L21 16.400v2L13.600 16v5.800z" transform="rotate(180 12 12)"/></svg></i></div>
     <p class="label">Ahmedabad</p>
@@ -186,7 +186,7 @@
     <h2>The Venues</h2>
   </header>
   <div class="venues">
-    <article class="venue reveal" id="venue-hhi">
+    <article class="venue reveal" id="venue-hhi" data-kolkata>
       <div class="map">
         <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Hindustan+International+Kolkata">Open in Google Maps</a>
         <iframe title="Map of Hotel Hindustan International, Kolkata" loading="lazy" data-src="https://www.google.com/maps?q=Hotel+Hindustan+International+Kolkata&output=embed"></iframe>
@@ -199,7 +199,7 @@
         <button class="link" data-copy="Hotel Hindustan International, 235/1, A.J.C. Bose Road, Kolkata 700020">Copy address</button>
       </div>
     </article>
-    <article class="venue reveal" id="venue-avani" data-family>
+    <article class="venue reveal" id="venue-avani" data-family data-kolkata>
       <div class="map">
         <a class="map-fallback" target="_blank" rel="noopener" href="https://maps.app.goo.gl/3B943MQNDrrTuSN66">Open in Google Maps</a>
         <iframe title="Map of Avani Oxford Phase 1, Lake Town, Kolkata" loading="lazy" data-src="https://www.google.com/maps?q=22.6080269,88.4065878&z=16&output=embed"></iframe>
@@ -233,7 +233,7 @@
   <header class="sec-head reveal">
     <p class="label">A little guide to what you will see</p>
     <h2>The Traditions</h2>
-    <div class="toggle" role="tablist" aria-label="Choose a tradition">
+    <div class="toggle" role="tablist" aria-label="Choose a tradition" data-kolkata>
       <button role="tab" aria-selected="true" data-side="bengali">Bengali</button>
       <button role="tab" aria-selected="false" data-side="punjabi">Punjabi</button>
       <i class="toggle-pill"></i>
@@ -247,7 +247,7 @@
   <header class="sec-head reveal">
     <p class="label">While you are in town</p>
     <h2>Things To Do</h2>
-    <div class="toggle" role="tablist" aria-label="Choose a city">
+    <div class="toggle" role="tablist" aria-label="Choose a city" data-kolkata>
       <button role="tab" aria-selected="true" data-city="kolkata">Kolkata</button>
       <button role="tab" aria-selected="false" data-city="ahmedabad">Ahmedabad</button>
       <i class="toggle-pill"></i>
@@ -275,7 +275,7 @@
 
     <fieldset class="field">
       <legend>Which celebrations will you join?</legend>
-      <label class="pick">
+      <label class="pick" data-kolkata>
         <input type="checkbox" name="kolkata">
         <span class="pick-face"><b>Kolkata</b><small>11 February · Bengali wedding</small></span>
         <span class="stepper" data-for="kolkata">
@@ -325,7 +325,7 @@
 
 <footer>
   <p class="foot-names">Sriya <em>&amp;</em> Mukul</p>
-  <p>Kolkata · 11 February 2027 &nbsp;•&nbsp; Ahmedabad · 19 &amp; 20 February 2027</p>
+  <p data-ahd="Ahmedabad · 19 &amp; 20 February 2027">Kolkata · 11 February 2027 &nbsp;•&nbsp; Ahmedabad · 19 &amp; 20 February 2027</p>
   <details class="credits">
     <summary>Photo credits</summary>
     <ul id="creditList"></ul>
@@ -334,7 +334,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=13"></script>
-<script src="script.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

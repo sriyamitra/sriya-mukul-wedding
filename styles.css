@@ -373,3 +373,9 @@ body.locked .rise{animation-play-state:paused}
 /* tighter gap between the countdown and Save the dates */
 .surprise{padding-bottom:clamp(28px,4vw,48px)}
 #events{padding-top:clamp(28px,4vw,48px)}
+
+/* Ahmedabad-only view (?view=ahmedabad) */
+html.ahd-only [data-kolkata]{display:none!important}
+html.ahd-only #events .chapter span{display:none}
+html.ahd-only #events .sec-head+.chapter{margin-top:0}
+html.ahd-only .venues{grid-template-columns:1fr;max-width:620px;margin:0 auto}

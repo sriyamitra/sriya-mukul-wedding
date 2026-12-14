@@ -6,6 +6,7 @@ const CONFIG = {
   // Optional: a Google Apps Script or Formspree URL to also log every RSVP to a spreadsheet.
   sheetEndpoint: "",
   weddingDate: "2027-02-11T18:00:00+05:30",
+  ahmedabadDate: "2027-02-19T00:00:00+05:30",
 };
 
 /* Small animated drawings used where there is no illustration yet. */

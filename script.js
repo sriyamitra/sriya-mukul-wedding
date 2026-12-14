@@ -5,6 +5,14 @@
   const canHover = matchMedia("(hover:hover)").matches;
   const weddingOnly = new URLSearchParams(location.search).get("view") === "wedding";
   if (weddingOnly) document.documentElement.classList.add("wedding-only");
+  // ?view=ahmedabad: the Ahmedabad-only site, with everything Kolkata hidden
+  const ahdOnly = new URLSearchParams(location.search).get("view") === "ahmedabad";
+  if (ahdOnly) {
+    document.documentElement.classList.add("ahd-only");
+    $$("[data-ahd]").forEach(el => el.innerHTML = el.dataset.ahd);
+    $("#traditions").dataset.side = "punjabi";
+    $("#explore").dataset.city = "ahmedabad";
+  }
 
   /* toast */
   const toastEl = $("#toast"); let toastT;
@@ -101,7 +109,7 @@
   addEventListener("scroll", fly, { passive: true }); fly();
 
   /* countdown */
-  const target = new Date(CONFIG.weddingDate).getTime(), cd = $("#countdown");
+  const target = new Date(ahdOnly ? CONFIG.ahmedabadDate : CONFIG.weddingDate).getTime(), cd = $("#countdown");
   const tickCd = () => {
     const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
@@ -172,7 +180,7 @@
   const ritualHTML = (r, k) => `<div class="ritual"><h4>${r.name}</h4><p class="sub">(${r.sub})</p>
     <button class="pic" style="--k:${k}" aria-label="${r.name}">${r.img ? `<img loading="lazy" src="${r.img}" alt="Illustration of ${r.name}">` : ICONS[r.icon]}</button>
     <p class="desc">${r.text}</p></div>`;
-  let seen = false, side = "bengali";
+  let seen = false, side = $("#traditions").dataset.side;
   const stacked = matchMedia("(max-width:1000px)");
   // Desktop reads across (1 to 4 on top, 5 to 8 below); on phones each swiped panel holds the next two.
   const renderTraditions = replay => {
@@ -232,7 +240,7 @@
     const lines = ["RSVP for Sriya & Mukul's wedding", `Name: ${name}`];
     if (data.phone) lines.push(`Phone: ${data.phone}`);
     if (coming) {
-      lines.push(`Kolkata (11 Feb): ${data.kolkata ? "Yes, " + g(data.kolkata) : "No"}`);
+      if (!ahdOnly) lines.push(`Kolkata (11 Feb): ${data.kolkata ? "Yes, " + g(data.kolkata) : "No"}`);
       lines.push(`Ahmedabad (19 & 20 Feb): ${data.ahmedabad ? "Yes, " + g(data.ahmedabad) : "No"}`);
     } else lines.push("Sadly, we won't be able to make it.");
     if (data.note) lines.push(`Note: ${data.note}`);
