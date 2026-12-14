@@ -12,6 +12,91 @@
     $$("[data-ahd]").forEach(el => el.innerHTML = el.dataset.ahd);
     $("#traditions").dataset.side = "punjabi";
     $("#explore").dataset.city = "ahmedabad";
+    $("#cover .label").innerHTML = 'Sriya <em class="amp">&amp;</em> Mukul';
+
+    /* watercolour forget-me-nots */
+    const deco = (src, cls) => `<img class="deco ${cls}" src="assets/art/${src}" alt="" aria-hidden="true">`;
+    $(".hero-text .names").insertAdjacentHTML("afterend", `<div class="hero-orn rise" aria-hidden="true"></div><p class="hero-date rise">19 &amp; 20 February 2027<span class="city">Ahmedabad</span></p>`);
+    $(".invite-card .couple").insertAdjacentHTML("beforeend", deco("forget-me-not-sprig.webp", "card-l") + deco("forget-me-not-sprig.webp", "card-r"));
+
+    /* each section becomes a cream card in a shaped frame on a patterned band, like the invitation cards */
+    const SHAPES = { surprise: "scallop", events: "cusp", venues: "shoulder", traditions: "cusp", explore: "scallop", rsvp: "oval" };
+    $$("main > section.sec").forEach(sec => {
+      let card;
+      if (sec.classList.contains("intro")) card = $(".invite-card", sec);
+      else { card = document.createElement("div"); card.className = "fcard"; card.append(...sec.childNodes); sec.append(card); }
+      sec.classList.add("band");
+      card.classList.add("framed");
+      card.dataset.shape = SHAPES[sec.id] || "cusp";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "fsvg"); svg.setAttribute("aria-hidden", "true");
+      card.prepend(svg);
+      new ResizeObserver(() => drawFrame(card, svg)).observe(card);
+    });
+  }
+
+  // top (dir -1) or bottom (dir 1) edge of a frame, from (a, base) to (b, base)
+  function cap(a, b, base, h, dir, shape, out) {
+    const sx = Math.sign(b - a), f = n => n.toFixed(1);
+    if (shape === "shoulder") {
+      const s = Math.min(h * .3, 24) * sx, sy = dir * Math.abs(s), k = 1.3333 * (h - Math.abs(s)) * dir;
+      out.push(`Q ${f(a + s)} ${f(base)} ${f(a + s)} ${f(base + sy)}`,
+        `C ${f(a + s)} ${f(base + sy + k)} ${f(b - s)} ${f(base + sy + k)} ${f(b - s)} ${f(base + sy)}`,
+        `Q ${f(b - s)} ${f(base)} ${f(b)} ${f(base)}`);
+      return;
+    }
+    if (shape === "oval") { const k = 1.3333 * h * dir; out.push(`C ${f(a)} ${f(base + k)} ${f(b)} ${f(base + k)} ${f(b)} ${f(base)}`); return; }
+    const cusp = shape === "cusp", m = (cusp ? .16 : .08) * h * sx;
+    const A = a + m, B = b - m, N = cusp ? 8 : 10, bulge = cusp ? .3 : .42;
+    const prof = cusp ? u => Math.pow(u, .62) : u => Math.sqrt(1 - (1 - u) ** 2);
+    const cx = (a + b) / 2, cy = base - dir * h * 3;
+    out.push(`L ${f(A)} ${f(base)}`);
+    let px = A, py = base;
+    for (let i = 1; i <= N; i++) {
+      const t = i / N, u = 1 - Math.abs(1 - 2 * t);
+      const qx = A + (B - A) * t, qy = base + dir * h * prof(u);
+      const mx = (px + qx) / 2, my = (py + qy) / 2, dx = qx - px, dy = qy - py, L = Math.hypot(dx, dy);
+      let nx = dy / L, ny = -dx / L;
+      if (nx * (mx - cx) + ny * (my - cy) < 0) { nx = -nx; ny = -ny; }
+      out.push(`Q ${f(mx + nx * L * bulge)} ${f(my + ny * L * bulge)} ${f(qx)} ${f(qy)}`);
+      px = qx; py = qy;
+    }
+    out.push(`L ${f(b)} ${f(base)}`);
+  }
+  function framePath(shape, x0, y0, x1, y1, h, hb) {
+    const lob = shape === "cusp" || shape === "scallop" ? .85 : 1, out = [`M ${x0} ${y1 - hb}`, `L ${x0} ${y0 + h}`];
+    cap(x0, x1, y0 + h, h * lob, -1, shape, out);
+    out.push(`L ${x1} ${y1 - hb}`);
+    cap(x1, x0, y1 - hb, hb * lob, 1, shape, out);
+    return out.join(" ") + " Z";
+  }
+  function drawFrame(card, svg) {
+    const W = card.offsetWidth, H = card.offsetHeight; if (!W) return;
+    const shape = card.dataset.shape;
+    const h = Math.round(Math.max(56, Math.min(W * .2, 170))), hb = Math.round(h * .38);
+    card.style.setProperty("--cap", h + "px"); card.style.setProperty("--capb", hb + "px");
+    const P = d => framePath(shape, d, d, W - d, H - d, h - d * .4, hb - d * .4);
+    const peak = shape === "cusp" ? h * .15 : null;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<path class="f0" d="${P(0)}"/><path class="f1" d="${P(7)}"/><path class="f2" d="${P(12)}"/><path class="f3" d="${P(21)}"/>` +
+      (peak !== null ? `<g class="fin" transform="translate(${W / 2} ${peak.toFixed(1)})"><path d="M0 -1C-7 -7-5 -15 0 -21C5 -15 7 -7 0 -1Z"/><circle cy="-27" r="3.2"/><path d="M-4 -3C-12 -2-18 -7-20 -13M4 -3C12 -2 18 -7 20 -13" fill="none" stroke-width="1.6"/></g>` : "");
+  }
+
+  /* Ahmedabad view: every "&" uses the ornate ampersand (capitals stay plain) */
+  function initials(root) {
+    if (!ahdOnly) return;
+    // the title font's ampersand is a scribble, so every "&" uses the ornate one
+    const tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.nodeValue.includes("&") && !n.parentElement.closest(".amp,script,style,textarea,input,.toast,#thanks") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const amps = []; while (tw2.nextNode()) amps.push(tw2.currentNode);
+    amps.forEach(n => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split("&").forEach((part, i) => {
+        if (i) { const sp = document.createElement("span"); sp.className = "amp"; sp.textContent = "&"; frag.append(sp); }
+        frag.append(part);
+      });
+      n.replaceWith(frag);
+    });
   }
 
   /* toast */
@@ -24,7 +109,7 @@
   /* petals: a light, slow fall plus bursts on tap */
   const cv = $("#petals"), ctx = cv.getContext("2d");
   let W, H, DPR, petals = [];
-  const COLORS = ["#e2792c", "#eea23f", "#c8452c", "#f3c6b8"];
+  const COLORS = ahdOnly ? ["#8c2f39", "#c9827f", "#8aa56d", "#d9b56a"] : ["#e2792c", "#eea23f", "#c8452c", "#f3c6b8"];
   const resize = () => { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; };
   resize(); addEventListener("resize", resize);
   const mk = (x, y, b) => {
@@ -149,7 +234,7 @@
     wedding: ["Sriya & Mukul's Wedding", "20270211T123000Z", "20270211T183000Z", "Hotel Hindustan International, 235/1 A.J.C. Bose Road, Kolkata 700020"],
     sangeet: ["Sangeet & Engagement: Sriya & Mukul", "20270219", "20270220", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
     haldi2: ["Haldi: Sriya & Mukul", "20270220", "20270221", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
-    wedding2: ["Sriya & Mukul's Punjabi Wedding", "20270220", "20270221", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
+    wedding2: [ahdOnly ? "Sriya & Mukul's Wedding" : "Sriya & Mukul's Punjabi Wedding", "20270220", "20270221", "Club Babylon, S.P. Ring Road, near Science City, Ahmedabad 380060"],
   };
   $$("[data-ics]").forEach(b => b.addEventListener("click", () => {
     const [title, s, e, loc] = EV[b.dataset.ics]; const allDay = s.length === 8;
@@ -191,6 +276,7 @@
     brochure.classList.remove("open");
     brochure.innerHTML = pairs.map((pr, i) => `<article class="panel" style="--i:${i}">${ritualHTML(list[pr[0]], pr[0])}${ORN}${ritualHTML(list[pr[1]], pr[1])}</article>`).join("");
     brochure.scrollLeft = 0;
+    initials(brochure);
     if (replay || seen) requestAnimationFrame(() => brochure.classList.add("open"));
   };
   wireToggle($("#traditions"), "side", (sd, replay) => { side = sd; renderTraditions(replay); });
@@ -212,6 +298,7 @@
       <div><span class="no">0${i + 1}</span><h4>${pl.name}</h4><p>${pl.text}</p>
       <div class="actions"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pl.map)}">Open in Maps</a></div></div></article>`).join("");
     $$(".art.tilt", placesEl).forEach(wireArt);
+    initials(placesEl);
   });
 
   /* RSVP */
@@ -261,4 +348,5 @@
     window.open(wa, "_blank", "noopener");
   });
   $("#editRsvp").addEventListener("click", () => { thanks.hidden = true; form.hidden = false; });
+  initials(document.body);
 })();

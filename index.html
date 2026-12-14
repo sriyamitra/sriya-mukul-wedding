@@ -11,9 +11,9 @@
 <meta name="theme-color" content="#fbf6ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&family=La+Belle+Aurore&family=Julius+Sans+One&family=Cinzel+Decorative&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/art/logo.png">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body class="locked">
 
@@ -51,7 +51,7 @@
       <em class="rise">&amp;</em>
       <span class="rise">Mukul</span>
     </h1>
-    <a href="#rsvp" class="btn rise">RSVP</a>
+    <a href="#rsvp" class="btn rise" data-not-ahd>RSVP</a>
   </div>
   <div class="hero-art rise">
     <div class="art arch tilt" data-tilt="8" data-petals>
@@ -65,25 +65,45 @@
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#surprise" aria-label="Scroll down"><span>Scroll down</span><i></i></a>
+  <a class="scroll-cue" data-not-ahd href="#surprise" aria-label="Scroll down"><span>Scroll down</span><i></i></a>
 </section>
 
 <!-- Intro -->
 <section class="sec intro">
+  <!-- Ahmedabad view only: blessings and the invitation -->
+  <div class="invite" data-ahd-only>
+    <div class="invite-card">
+      <div class="inv-flower reveal" aria-hidden="true"><svg viewBox="0 0 16 16"><g fill="currentColor"><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(72 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(144 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(216 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(288 8 8)"/></g></svg></div>
+      <p class="label reveal">With the divine blessings of</p>
+      <div class="elders reveal">
+        <p><span>Shri Harbhagwan Khanna</span><span>Smt. Kanwalrani Khanna</span></p>
+        <i class="elders-orn" aria-hidden="true"></i>
+        <p><span>Shri Pritamlal Piplani</span><span>Smt. Chanderkanta Piplani</span></p>
+      </div>
+      <div class="inv-rule reveal" aria-hidden="true"><i></i><svg viewBox="0 0 16 16"><g fill="currentColor"><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(72 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(144 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(216 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(288 8 8)"/></g></svg><i></i></div>
+      <p class="hosts reveal">Mr. Rajeev Khanna <em>&amp;</em> Mrs. Anju Khanna</p>
+      <p class="invite-line reveal">cordially invite you to the wedding of their son</p>
+      <p class="couple reveal"><span>Mukul Khanna</span> <em>&amp;</em> <span>Sriya Mitra</span></p>
+      <p class="invite-line reveal">daughter of</p>
+      <p class="hosts small reveal">Mr. Surit Mitra <em>&amp;</em> Mrs. Bijoya Mitra</p>
+      <div class="inv-rule reveal" aria-hidden="true"><i></i><svg viewBox="0 0 16 16"><g fill="currentColor"><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(72 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(144 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(216 8 8)"/><ellipse cx="8" cy="3.6" rx="1.9" ry="3.4" transform="rotate(288 8 8)"/></g></svg><i></i></div>
+      <p class="invite-date reveal"><span>Saturday</span><b>20 February 2027</b><span>Ahmedabad</span></p>
+    </div>
+  </div>
   <p class="lead reveal">
     <strong>Sriya</strong>, daughter of Bijoya Mitra and Surit Mitra, and <strong>Mukul</strong>, son of Anju Khanna and Rajeev Khanna,
     <span data-ahd="are getting married in Ahmedabad, the Punjabi way.">are getting married. First the Bengali way in Kolkata, then the Punjabi way in Ahmedabad.</span>
   </p>
-  <p class="reveal">Everything you need is here: when and where to be, what the rituals mean, and what to see and eat while you are in town.</p>
+  <p class="reveal" data-not-ahd>Everything you need is here: when and where to be, what the rituals mean, and what to see and eat while you are in town.</p>
 </section>
 
 <!-- Scratch to reveal -->
 <section id="surprise" class="sec surprise">
-  <header class="sec-head reveal">
+  <header class="sec-head reveal" data-not-ahd>
     <p class="label">A little surprise</p>
     <h2 data-ahd="Scratch the heart to reveal our dates">Scratch the hearts to reveal our dates</h2>
   </header>
-  <div class="hearts reveal">
+  <div class="hearts reveal" data-not-ahd>
     <div class="scratch-wrap" data-kolkata>
       <div class="scratch" data-scratch>
         <div class="under"><b>11</b><span>February</span><span>2027</span></div>
@@ -98,10 +118,10 @@
         <canvas aria-label="Scratch to reveal the Ahmedabad wedding dates"></canvas>
       </div>
       <p class="label">Ahmedabad</p>
-      <p class="kind">the Punjabi wedding</p>
+      <p class="kind" data-not-ahd>the Punjabi wedding</p>
     </div>
   </div>
-  <p class="hint scratch-hint">Rub with your finger or mouse</p>
+  <p class="hint scratch-hint" data-not-ahd>Rub with your finger or mouse</p>
   <div class="count-wrap reveal">
     <p class="label" data-ahd="Counting down to 19 February">Counting down to 11 February</p>
       <div class="countdown" id="countdown">
@@ -153,7 +173,7 @@
     <p class="journey-note">eight days later</p>
   </div>
 
-  <h3 class="chapter reveal"><span>02</span> Ahmedabad <em>the Punjabi wedding</em></h3>
+  <h3 class="chapter reveal"><span>02</span> Ahmedabad <em data-not-ahd>the Punjabi wedding</em></h3>
   <div class="events">
     <article class="event reveal">
       <div class="art arch tilt"><div class="drift"><img loading="lazy" src="assets/art/sangeet.webp" alt="Illustration of guests dancing to a dhol at the sangeet"></div></div>
@@ -287,7 +307,7 @@
       </label>
       <label class="pick">
         <input type="checkbox" name="ahmedabad">
-        <span class="pick-face"><b>Ahmedabad</b><small>19 &amp; 20 February · Punjabi wedding</small></span>
+        <span class="pick-face"><b>Ahmedabad</b><small data-ahd="19 &amp; 20 February">19 &amp; 20 February · Punjabi wedding</small></span>
         <span class="stepper" data-for="ahmedabad">
           <em>Guests</em>
           <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
@@ -334,7 +354,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=14"></script>
-<script src="script.js?v=14"></script>
+<script src="data.js?v=26"></script>
+<script src="script.js?v=28"></script>
 </body>
 </html>
